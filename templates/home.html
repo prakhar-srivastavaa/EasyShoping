@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Home - EasyShoping{% endblock %}
+
+{% block content %}
+<div style="text-align: center; padding: 4rem 0;">
+    <h1 style="font-size: 3rem; margin-bottom: 1rem; color: #2c3e50;">Welcome to EasyShoping</h1>
+    <p style="font-size: 1.2rem; color: #7f8c8d; margin-bottom: 2rem;">Your one-stop shop for everything you need</p>
+    <a href="/products" class="btn btn-primary" style="font-size: 1.1rem;">Browse Products</a>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 4rem;">
+    <div style="background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+        <h3 style="margin-bottom: 1rem; color: #3498db;">🚚 Free Shipping</h3>
+        <p style="color: #7f8c8d;">Free shipping on orders over $50</p>
+    </div>
+    <div style="background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+        <h3 style="margin-bottom: 1rem; color: #3498db;">🔒 Secure Payment</h3>
+        <p style="color: #7f8c8d;">100% secure payment processing</p>
+    </div>
+    <div style="background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+        <h3 style="margin-bottom: 1rem; color: #3498db;">🎁 Best Prices</h3>
+        <p style="color: #7f8c8d;">Competitive prices guaranteed</p>
+    </div>
+</div>
+{% endblock %}

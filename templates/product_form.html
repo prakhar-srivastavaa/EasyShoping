@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}{% if product %}Edit Product{% else %}New Product{% endif %} - EasyShoping{% endblock %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 2rem auto; background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+    <h2 style="margin-bottom: 2rem; color: #2c3e50;">{% if product %}Edit Product{% else %}Add New Product{% endif %}</h2>
+    
+    {% if error %}
+    <div class="alert alert-error">{{ error }}</div>
+    {% endif %}
+    
+    <form method="POST" action="{% if product %}/admin/products/{{ product.id }}/edit{% else %}/admin/products/new{% endif %}">
+        <div class="form-group">
+            <label for="name">Product Name *</label>
+            <input type="text" id="name" name="name" value="{% if product %}{{ product.name }}{% endif %}" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="description">Description</label>
+            <textarea id="description" name="description">{% if product %}{{ product.description }}{% endif %}</textarea>
+        </div>
+        
+        <div class="form-group">
+            <label for="price">Price *</label>
+            <input type="number" id="price" name="price" step="0.01" min="0" value="{% if product %}{{ product.price }}{% endif %}" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="stock">Stock *</label>
+            <input type="number" id="stock" name="stock" min="0" value="{% if product %}{{ product.stock }}{% else %}0{% endif %}" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="category">Category</label>
+            <input type="text" id="category" name="category" value="{% if product %}{{ product.category }}{% endif %}">
+        </div>
+        
+        <div class="form-group">
+            <label for="image_url">Image URL</label>
+            <input type="url" id="image_url" name="image_url" value="{% if product %}{{ product.image_url }}{% endif %}">
+        </div>
+        
+        <div style="display: flex; gap: 0.5rem;">
+            <button type="submit" class="btn btn-success" style="flex: 1;">{% if product %}Update Product{% else %}Create Product{% endif %}</button>
+            <a href="/products" class="btn btn-primary">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

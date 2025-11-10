@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}My Profile - EasyShoping{% endblock %}
+
+{% block content %}
+<div style="max-width: 800px; margin: 2rem auto;">
+    <h1 style="color: #2c3e50; margin-bottom: 2rem;">My Profile</h1>
+    
+    {% if success %}
+    <div class="alert alert-success">{{ success }}</div>
+    {% endif %}
+    
+    {% if error %}
+    <div class="alert alert-error">{{ error }}</div>
+    {% endif %}
+    
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+        <!-- Profile Information -->
+        <div style="background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+            <h2 style="margin-bottom: 1.5rem; color: #2c3e50;">Profile Information</h2>
+            
+            <div style="margin-bottom: 1rem;">
+                <strong style="color: #7f8c8d;">Username:</strong>
+                <p style="margin: 0.5rem 0; font-size: 1.1rem;">{{ user.username }}</p>
+            </div>
+            
+            <div style="margin-bottom: 1rem;">
+                <strong style="color: #7f8c8d;">Email:</strong>
+                <p style="margin: 0.5rem 0; font-size: 1.1rem;">{{ user.email }}</p>
+            </div>
+            
+            <div style="margin-bottom: 1rem;">
+                <strong style="color: #7f8c8d;">Full Name:</strong>
+                <p style="margin: 0.5rem 0; font-size: 1.1rem;">{{ user.full_name if user.full_name else 'Not set' }}</p>
+            </div>
+            
+            <div style="margin-bottom: 1rem;">
+                <strong style="color: #7f8c8d;">Account Type:</strong>
+                <p style="margin: 0.5rem 0;">
+                    {% if user.is_admin %}
+                    <span style="background: #e74c3c; color: white; padding: 0.25rem 0.75rem; border-radius: 4px; font-size: 0.9rem;">Admin</span>
+                    {% else %}
+                    <span style="background: #3498db; color: white; padding: 0.25rem 0.75rem; border-radius: 4px; font-size: 0.9rem;">User</span>
+                    {% endif %}
+                </p>
+            </div>
+            
+            <div style="margin-bottom: 1rem;">
+                <strong style="color: #7f8c8d;">Member Since:</strong>
+                <p style="margin: 0.5rem 0; font-size: 0.95rem;">{{ user.created_at.strftime('%B %d, %Y') }}</p>
+            </div>
+            
+            <div style="margin-top: 2rem;">
+                <a href="/profile/edit" class="btn btn-primary">Edit Profile</a>
+            </div>
+        </div>
+        
+        <!-- Change Password -->
+        <div style="background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+            <h2 style="margin-bottom: 1.5rem; color: #2c3e50;">Change Password</h2>
+            
+            <form method="POST" action="/profile/change-password">
+                <div class="form-group">
+                    <label for="current_password">Current Password</label>
+                    <input type="password" id="current_password" name="current_password" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="new_password">New Password</label>
+                    <input type="password" id="new_password" name="new_password" required minlength="6">
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirm_password">Confirm New Password</label>
+                    <input type="password" id="confirm_password" name="confirm_password" required minlength="6">
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Update Password</button>
+            </form>
+        </div>
+    </div>
+    
+    {% if user.is_admin %}
+    <div style="background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); margin-top: 2rem;">
+        <h2 style="margin-bottom: 1.5rem; color: #2c3e50;">Admin Actions</h2>
+        <div style="display: flex; gap: 1rem;">
+            <a href="/admin/products/new" class="btn btn-success">Add New Product</a>
+            <a href="/products" class="btn btn-primary">Manage Products</a>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
